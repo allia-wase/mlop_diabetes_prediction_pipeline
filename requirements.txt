@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+sqlalchemy
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+joblib
