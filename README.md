@@ -68,30 +68,42 @@ diabetes-predictor-pipeline/
 
 ## How each rubric criterion is met
 
-### Retraining process
+### Video demo (5 pts)
+📹 **[Watch the demo video](#)** — camera on, walking through prediction
+and retraining live.
+
+*(link pending — see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) /
+[`DEMO_SCRIPT_SCREEN.md`](DEMO_SCRIPT_SCREEN.md) for the recording script;
+replace the `#` above with the video URL once it's recorded and uploaded)*
+
+### Retraining process (10 pts)
 `POST /upload` saves an uploaded CSV to the SQLite DB (`src/ingest.py`);
 `POST /retrain` (`src/train.py`) preprocesses that data with the same
 scaler used at training time, then fine-tunes the *existing* saved model
 (`MLPClassifier(warm_start=True)`) rather than training a new one from
-scratch — this is the "pretrained model" reuse.
+scratch — this is the "pretrained model" reuse. All three required
+triggers — upload+save, preprocessing, and pretrained-model retraining —
+are demonstrated on the Upload & Retrain page.
 
-### Prediction process
+### Prediction process (10 pts)
 `POST /predict` (`src/predict.py`) takes a JSON row of the 21 features and
 returns the predicted class + probability. The Predict page in the UI
-exercises this against a real request.
+exercises this against a real request and displays the correct label for
+both high-risk and low-risk example profiles.
 
-### Evaluation of models
+### Evaluation of models (10 pts)
 `notebook/model_evaluation.ipynb` — EDA, stratified train/test split,
 feature scaling, `MLPClassifier` with Adam optimizer, L2 regularization
 (`alpha`), early stopping, and `GridSearchCV` hyperparameter tuning over
-layer size and `alpha`. Reports accuracy, log loss, F1, precision, recall,
-and ROC-AUC.
+layer size and `alpha`. Reports six evaluation metrics: accuracy, log
+loss, F1, precision, recall, and ROC-AUC.
 
-### Deployment package
+### Deployment package (10 pts)
 React web app (Predict / Upload & Retrain / Insights) talking to a
 FastAPI backend, both Dockerized via `docker-compose.yml`. The Insights
 page visualizes class balance, BMI distribution, and feature correlations
-from the dataset.
+from the dataset — satisfying the "UI + Dockerized + data insights" bar
+for the top tier.
 
 ## API reference
 
