@@ -72,9 +72,8 @@ diabetes-predictor-pipeline/
 📹 **[Watch the demo video](#)** — camera on, walking through prediction
 and retraining live.
 
-*(link pending — see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) /
-[`DEMO_SCRIPT_SCREEN.md`](DEMO_SCRIPT_SCREEN.md) for the recording script;
-replace the `#` above with the video URL once it's recorded and uploaded)*
+*(link pending — replace the `#` above with the video URL once it's
+recorded and uploaded)*
 
 ### Retraining process (10 pts)
 `POST /upload` saves an uploaded CSV to the SQLite DB (`src/ingest.py`);
@@ -159,12 +158,11 @@ retrained models persist across container restarts.
 
 ## Demo
 
-See [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) (talking-points version) or
-[`DEMO_SCRIPT_SCREEN.md`](DEMO_SCRIPT_SCREEN.md) (screen/say layout) for
-the full walkthrough script, including a reset checklist to get back to a
-clean baseline before recording.
+Before recording, reset to a clean baseline: rerun
+`python scripts/build_notebook.py` and delete `data/db/retraining.db` if it
+exists, so the before/after retraining metrics are reproducible.
 
-Quick checklist:
+Checklist:
 
 1. **Prediction** — open the Predict page, fill in a form, submit, show
    the returned label + probability.
