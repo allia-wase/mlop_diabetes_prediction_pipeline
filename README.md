@@ -69,7 +69,7 @@ diabetes-predictor-pipeline/
 ## How each rubric criterion is met
 
 ### Video demo (5 pts)
-📹 **[Watch the demo video](#)** — camera on, walking through prediction
+📹 **(https://youtu.be/cEPY1-do7UA)** — camera on, walking through prediction
 and retraining live.
 
 *(link pending — replace the `#` above with the video URL once it's
